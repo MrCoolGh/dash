@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Admin Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Ionicons CDN -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+<div class="auth2-container">
+    <form class="auth2-form" autocomplete="off" id="auth2-signup-form">
+        <h2 class="auth2-title"><ion-icon name="person-add-outline"></ion-icon> Sign Up</h2>
+        <div class="auth2-input-group">
+            <ion-icon name="person-outline"></ion-icon>
+            <input type="text" class="auth2-input" placeholder="Full Name" required>
+        </div>
+        <div class="auth2-input-group">
+            <ion-icon name="mail-outline"></ion-icon>
+            <input type="email" class="auth2-input" placeholder="Email" required>
+        </div>
+        <div class="auth2-input-group">
+            <ion-icon name="call-outline"></ion-icon>
+            <input type="tel" class="auth2-input" placeholder="Phone Number" required>
+        </div>
+        <div class="auth2-input-group auth2-password-group">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <input type="password" class="auth2-input auth2-password" placeholder="Password" id="auth2-password" required>
+            <span class="auth2-eye" id="auth2-toggle-password">
+                    <ion-icon name="eye-off-outline"></ion-icon>
+                </span>
+        </div>
+        <div class="auth2-input-group auth2-password-group">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <input type="password" class="auth2-input auth2-password" placeholder="Confirm Password" id="auth2-confirm-password" required>
+            <span class="auth2-eye" id="auth2-toggle-confirm">
+                    <ion-icon name="eye-off-outline"></ion-icon>
+                </span>
+        </div>
+        <div class="auth2-input-group auth2-file-row">
+            <label class="auth2-file-label">
+                <ion-icon name="image-outline"></ion-icon>
+                <span>Select Picture</span>
+                <input id="auth2-picture-upload" class="auth2-file-input" type="file" accept="image/*" required>
+            </label>
+            <div class="auth2-preview-area" id="auth2-picture-preview">
+                <span class="auth2-preview-placeholder">No image</span>
+            </div>
+        </div>
+        <button type="submit" class="auth2-btn" id="auth2-signup-btn" disabled>Sign Up</button>
+        <p class="auth2-switch-link">
+            Already have an account?
+            <a href="login.html"><ion-icon name="log-in-outline"></ion-icon> Login here</a>
+        </p>
+    </form>
+</div>
+<script>
+    // Image preview
+    const input = document.getElementById('auth2-picture-upload');
+    const preview = document.getElementById('auth2-picture-preview');
+    input.addEventListener('change', function() {
+        preview.innerHTML = "";
+        if (input.files && input.files[0]) {
+            const img = document.createElement("img");
+            img.src = URL.createObjectURL(input.files[0]);
+            img.className = "auth2-preview-img";
+            preview.appendChild(img);
+        } else {
+            preview.innerHTML = '<span class="auth2-preview-placeholder">No image</span>';
+        }
+    });
+
+    // Show/hide password
+    function setupPasswordToggle(inputId, toggleId) {
+        const input = document.getElementById(inputId);
+        const toggle = document.getElementById(toggleId);
+        toggle.addEventListener('click', function() {
+            if (input.type === "password") {
+                input.type = "text";
+                toggle.innerHTML = '<ion-icon name="eye-outline"></ion-icon>';
+            } else {
+                input.type = "password";
+                toggle.innerHTML = '<ion-icon name="eye-off-outline"></ion-icon>';
+            }
+        });
+    }
+    setupPasswordToggle("auth2-password", "auth2-toggle-password");
+    setupPasswordToggle("auth2-confirm-password", "auth2-toggle-confirm");
+
+    // Enable register if passwords match
+    const password = document.getElementById('auth2-password');
+    const confirm = document.getElementById('auth2-confirm-password');
+    const btn = document.getElementById('auth2-signup-btn');
+    function checkMatch() {
+        if (
+            password.value &&
+            confirm.value &&
+            password.value === confirm.value
+        ) {
+            btn.disabled = false;
+            confirm.setCustomValidity('');
+        } else {
+            btn.disabled = true;
+            if (confirm.value && password.value !== confirm.value) {
+                confirm.setCustomValidity("Passwords do not match");
+            } else {
+                confirm.setCustomValidity('');
+            }
+        }
+    }
+    password.addEventListener('input', checkMatch);
+    confirm.addEventListener('input', checkMatch);
+</script>
+</body>
+</html>
